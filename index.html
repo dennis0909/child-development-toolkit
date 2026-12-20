@@ -232,12 +232,18 @@
 <div id="join-box" class="join-box" hidden role="alertdialog" aria-labelledby="join-title"><h4 id="join-title">收到同步邀請</h4><p id="join-note" class="hb-note"></p><div class="actions"><button type="button" class="button primary" id="join-yes">加入並合併</button><button type="button" class="button quiet" id="join-no">不要</button></div></div>
 <p id="sync-msg" class="hb-note" role="status" aria-live="polite"></p></section>
 <section id="line-box" class="panel sync-box sync-top line-box" hidden aria-labelledby="line-title"><h3 id="line-title">LINE 小幫手</h3>
-<div id="line-on"><p id="line-follow" class="hb-note" hidden>還沒加 LINE 小幫手為好友：加好友後才收得到每天 09:00 的提醒。</p>
+<div id="line-on"><div id="line-ask" class="line-ask"><h4>問育兒問題</h4>
+<textarea id="line-q" rows="3" maxlength="400" aria-label="你的問題" placeholder="例如：拼圖卡住就哭，怎麼陪他？"></textarea>
+<div class="line-ctx"><span id="line-kid-wrap" hidden><label>孩子 <select id="line-kid"></select></label></span><span>這次帶給 AI：</span><label><input type="checkbox" id="line-use-age" checked> 年齡</label><label><input type="checkbox" id="line-use-profile" checked> 孩子檔案（<span id="line-note-count">0</span> 則）</label></div>
+<div class="actions"><button type="button" class="button primary" id="line-send">送出</button><button type="button" class="button quiet" id="line-new">新對話</button></div>
+<div id="line-thread" class="line-thread" aria-live="polite"></div>
+<p class="hb-note">只帶你勾選的內容，暱稱會換成「孩子」。伺服器只把問題轉給 AI，不保存問題和檔案；這段對話只留在這個頁面，關掉就清除。孩子檔案在上方「孩子檔案」分頁填寫。</p></div>
+<p id="line-follow" class="hb-note" hidden>還沒加 LINE 小幫手為好友：加好友後才收得到每天 09:00 的提醒。</p>
 <p class="hb-note">疫苗預約與塗氟日期會自動同步到 LINE，有需要提醒的日子在 09:00 合併成一則訊息。只傳日期和種類，不傳疫苗名稱、暱稱或量測數字；同步碼也不會離開這台裝置。</p>
 <p id="line-count" class="hb-note"></p><label class="line-tip"><input type="checkbox" id="line-tip"> 每天 09:00 附一張符合孩子年齡的活動卡（推播額度用到七成後自動只送提醒）</label>
 <div class="actions"><button type="button" class="button" id="line-sync">立即同步提醒</button></div><p id="line-usage" class="hb-note"></p>
 <details class="reading-help"><summary>第一次在 LINE 打開？把原本瀏覽器裡的紀錄帶進來</summary><ol><li>在原本使用的瀏覽器（例如 Safari）打開兒童紀錄表，展開「跨裝置同步」。還沒開啟同步的話先按「開啟同步」。</li><li>按「邀請家人」，再點「用 LINE 開啟」，或把邀請傳到 LINE 後在 LINE 裡點連結。</li><li>回到這裡按「加入並合併」。兩邊紀錄會合併，之後自動同步。另一位家長用同樣方式加入。</li></ol><p class="hb-note">也可以在原本的瀏覽器下載 JSON 備份，再到這裡匯入。</p></details></div>
-<p id="line-msg" class="hb-note" role="status" aria-live="polite"></p></section><nav class="records-jump records-tabs" aria-label="紀錄表分頁"><a class="button quiet" href="#height-weight"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 15l4-4 4 2 4-7"/><path d="M17 6h3v3"/></svg><span>身高體重</span></a><a class="button quiet" href="#vision"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15" r="3.5"/><circle cx="18" cy="15" r="3.5"/><path d="M9.5 15h5M2.5 14l2-7h2M21.5 14l-2-7h-2"/></svg><span>視力眼軸</span></a><a class="button quiet" href="#dental"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7.5.4 2.6 1 6 2.5 6s1.8-4 2.5-6c.3-.9 1.7-.9 2 0 .7 2 1 6 2.5 6s2.1-3.4 2.5-6c.5-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg><span>牙齒塗氟</span></a><a class="button quiet" href="#vaccine"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span>疫苗接種</span></a></nav><div id="height-weight" class="records-tab"><div class="section-head records-head"><div><p class="eyebrow">GROWTH CHECK</p><h2>身高與體重，從 0 歲到 80 歲</h2><p>0–19 歲查看 WHO 百分位；19 歲以上查看 BMI 分級。</p></div></div>
+<p id="line-msg" class="hb-note" role="status" aria-live="polite"></p></section><nav class="records-jump records-tabs" aria-label="紀錄表分頁"><a class="button quiet" href="#height-weight"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4m0 16h16M8 15l4-4 4 2 4-7"/><path d="M17 6h3v3"/></svg><span>身高體重</span></a><a class="button quiet" href="#vision"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15" r="3.5"/><circle cx="18" cy="15" r="3.5"/><path d="M9.5 15h5M2.5 14l2-7h2M21.5 14l-2-7h-2"/></svg><span>視力眼軸</span></a><a class="button quiet" href="#dental"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7.5.4 2.6 1 6 2.5 6s1.8-4 2.5-6c.3-.9 1.7-.9 2 0 .7 2 1 6 2.5 6s2.1-3.4 2.5-6c.5-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg><span>牙齒塗氟</span></a><a class="button quiet" href="#vaccine"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span>疫苗接種</span></a><a class="button quiet" href="#profile"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 3 12a6 6 0 0 1 9-8 6 6 0 0 1 9 8z"/></svg><span>孩子檔案</span></a></nav><div id="height-weight" class="records-tab"><div class="section-head records-head"><div><p class="eyebrow">GROWTH CHECK</p><h2>身高與體重，從 0 歲到 80 歲</h2><p>0–19 歲查看 WHO 百分位；19 歲以上查看 BMI 分級。</p></div></div>
 <div class="growth-layout"><section class="panel measurement-panel" aria-labelledby="form-title"><h2 id="form-title">這次的量測</h2><p class="panel-intro">0–2 歲請量躺姿身長，2 歲起量站立身高。</p>
 <form id="growth-form" autocomplete="off" novalidate><div class="form-grid measurement-inputs"><label>身高（cm）<div class="unit-input"><input name="height" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="105" required autocomplete="off"><span aria-hidden="true">cm</span></div></label><label>體重（kg）<div class="unit-input"><input name="weight" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="17" required autocomplete="off"><span aria-hidden="true">kg</span></div></label></div>
 <label class="filter-label">量測日期<input name="measured" type="date" required autocomplete="off"></label>
@@ -277,7 +283,7 @@
 <p id="io-msg" class="hb-note" role="status" aria-live="polite"></p>
 <details class="reading-help"><summary>進階：直接編輯原始資料（JSON）</summary><p>下面就是保存在瀏覽器的完整資料。修改後按「套用」會整份取代目前紀錄；格式有誤時不會套用。日期用 YYYY-MM-DD，d 日期、h 身高（cm）、w 體重（kg），沒量的欄位填 null。</p><textarea id="raw-json" rows="12" spellcheck="false" aria-label="原始成長資料 JSON"></textarea><div class="actions"><button type="button" class="button primary" id="raw-apply">套用修改</button><button type="button" class="button" id="raw-reset">放棄修改</button></div><p id="raw-msg" class="hb-note" role="status" aria-live="polite"></p></details>
 </section></div><div id="vision" class="vision-block records-tab"><div class="section-head vision-head"><div><p class="eyebrow">LOOK CLOSER</p><h2>視力與眼軸紀錄</h2><p>記下每次驗光與眼軸，看長期趨勢；這裡不做診斷，數字請由眼科醫師判讀。</p></div></div>
-<style>.eye-eyes{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 10px;align-items:center;margin:16px 0}.eye-eyes span{font-size:12px;color:var(--muted)}.eye-eyes b{font-size:13px;text-align:center}.eye-eyes input{margin:0;min-width:0;padding-left:8px;padding-right:6px;font-size:15px}.se-pair{display:grid;gap:4px;min-width:0}.se-pair select{margin:0;min-width:0;min-height:36px;font-size:14px;padding:0 6px}.eye-sub{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}.eye-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--muted);margin-top:6px}.eye-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid}.eye-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}.eye-table th,.eye-table td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.eye-table td.eye-note{white-space:normal;color:var(--muted)}.table-scroll{overflow-x:auto}.vision-block .growth-layout>*,.vision-block .growth-output,.vision-block .panel{min-width:0}.kid-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px}.kid-chips{display:flex;flex-wrap:wrap;gap:8px}.kid-chip{font:inherit;font-weight:600;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}.kid-chip.active{background:var(--teal);border-color:var(--teal);color:#fff}.kid-bar .button{width:auto;min-height:40px}.kid-bar p{flex-basis:100%;margin:0;font-size:12px}.kid-bar p:empty{display:none}.records-jump{display:flex;flex-wrap:wrap;gap:8px}.records-jump .button{gap:6px}.records-tabs{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0;margin:4px 0 6px;border-bottom:1px solid var(--line)}.records-tabs .button{flex:1 1 0;justify-content:center;min-width:0;padding-left:6px;padding-right:6px}.records-tabs .button.active{background:var(--teal);color:#fff;border-color:var(--teal)}@media(max-width:760px){.records-tabs{top:70px;gap:6px}.records-tabs .button{flex-direction:column;gap:2px;font-size:12px;min-height:54px;padding:6px 2px;white-space:nowrap}}.records-head{scroll-margin-top:90px;margin-top:8px}.remind-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.remind-pick .remind-on{display:flex;align-items:center;gap:6px;font-weight:600;margin:0}.remind-pick input[type=checkbox]{width:18px;height:18px;margin:0}.remind-pick select,.remind-pick input[type=number]{width:auto;min-height:40px;margin:0}.remind-pick input[type=number]{width:72px}.remind-custom{display:flex;align-items:center;gap:6px}.remind-custom[hidden]{display:none}.dental-due{font-size:26px;font-weight:600;color:var(--teal);margin-top:8px}#dental-next.overdue .dental-due{color:#c8374d}.vax-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}.vax-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.vax-item.overdue{border-color:#e6b7bf;background:#fdf4f5}.vax-date{font-size:20px;font-weight:600;color:var(--teal);margin:0}.vax-item.overdue .vax-date{color:#c8374d}.vax-name{font-weight:600;margin:2px 0}.vax-item .muted{margin:2px 0;font-size:13px}.vax-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vax-actions .button{width:auto;flex:0 0 auto;min-height:40px}#dental-next .button{margin-top:16px;width:100%}#dental-next .button:disabled{opacity:.45}.vision-block{margin-top:48px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:90px}.records-tab.vision-block{margin-top:8px;padding-top:8px;border-top:0}.vision-head h2{font-size:24px}</style>
+<style>.eye-eyes{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px 10px;align-items:center;margin:16px 0}.eye-eyes span{font-size:12px;color:var(--muted)}.eye-eyes b{font-size:13px;text-align:center}.eye-eyes input{margin:0;min-width:0;padding-left:8px;padding-right:6px;font-size:15px}.se-pair{display:grid;gap:4px;min-width:0}.se-pair select{margin:0;min-width:0;min-height:36px;font-size:14px;padding:0 6px}.eye-sub{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}.eye-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11px;color:var(--muted);margin-top:6px}.eye-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;border:2px solid}.eye-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}.eye-table th,.eye-table td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.eye-table td.eye-note{white-space:normal;color:var(--muted)}.table-scroll{overflow-x:auto}.vision-block .growth-layout>*,.vision-block .growth-output,.vision-block .panel{min-width:0}.kid-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 4px}.kid-chips{display:flex;flex-wrap:wrap;gap:8px}.kid-chip{font:inherit;font-weight:600;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}.kid-chip.active{background:var(--teal);border-color:var(--teal);color:#fff}.kid-bar .button{width:auto;min-height:40px}.kid-bar p{flex-basis:100%;margin:0;font-size:12px}.kid-bar p:empty{display:none}.records-jump{display:flex;flex-wrap:wrap;gap:8px}.records-jump .button{gap:6px}.records-tabs{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0;margin:4px 0 6px;border-bottom:1px solid var(--line)}.records-tabs .button{flex:1 1 0;justify-content:center;min-width:0;padding-left:6px;padding-right:6px}.records-tabs .button.active{background:var(--teal);color:#fff;border-color:var(--teal)}@media(max-width:760px){.records-tabs{top:70px;gap:6px}.records-tabs .button{flex-direction:column;gap:2px;font-size:12px;min-height:54px;padding:6px 2px;white-space:nowrap}}.records-head{scroll-margin-top:90px;margin-top:8px}.remind-pick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.remind-pick .remind-on{display:flex;align-items:center;gap:6px;font-weight:600;margin:0}.remind-pick input[type=checkbox]{width:18px;height:18px;margin:0}.remind-pick select,.remind-pick input[type=number]{width:auto;min-height:40px;margin:0}.remind-pick input[type=number]{width:72px}.remind-custom{display:flex;align-items:center;gap:6px}.remind-custom[hidden]{display:none}.dental-due{font-size:26px;font-weight:600;color:var(--teal);margin-top:8px}#dental-next.overdue .dental-due{color:#c8374d}.vax-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}.vax-item{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.vax-item.overdue{border-color:#e6b7bf;background:#fdf4f5}.vax-date{font-size:20px;font-weight:600;color:var(--teal);margin:0}.vax-item.overdue .vax-date{color:#c8374d}.vax-name{font-weight:600;margin:2px 0}.vax-item .muted{margin:2px 0;font-size:13px}.vax-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.vax-actions .button{width:auto;flex:0 0 auto;min-height:40px}#dental-next .button{margin-top:16px;width:100%}#dental-next .button:disabled{opacity:.45}.line-ask{border:1px solid var(--line);border-radius:14px;padding:14px;margin:6px 0 16px;background:#fff}.line-ask h4{margin:0 0 8px}.line-ask textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px;box-sizing:border-box}.line-ctx{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;margin:8px 0}.line-ctx label{display:inline-flex;align-items:center;gap:4px;margin:0;min-height:0;font-weight:400}.line-ctx input{width:18px;height:18px;margin:0}.line-thread{display:grid;gap:10px;margin-top:12px}.line-turn{border-radius:12px;padding:10px 12px;white-space:pre-wrap;font-size:15px}.line-turn.q{background:var(--teal-soft);justify-self:end;max-width:90%}.line-turn.a{background:#f6f7f4}.line-meta{font-size:12px;color:var(--muted);margin-top:6px;white-space:normal}.profile-group{margin:8px 0 18px}.profile-group h3{font-size:16px;margin:0 0 6px}.profile-items{list-style:none;padding:0;margin:0;display:grid;gap:8px}.profile-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.profile-text{flex:1 1 200px}.profile-date{font-size:12px}.profile-outcome{width:auto;min-height:36px}#profile-space.warn{color:#9a3e26;font-weight:600}.vision-block{margin-top:48px;padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:90px}.records-tab.vision-block{margin-top:8px;padding-top:8px;border-top:0}.vision-head h2{font-size:24px}</style>
 <div class="growth-layout"><section class="panel measurement-panel" aria-labelledby="eye-form-title"><h2 id="eye-form-title">這次的檢查</h2><p class="panel-intro">照驗光單填寫；沒有的欄位留白。度數先選遠視或近視，再填幾度，例如 75。驗光單上的 +0.75 D 是遠視 75 度、−1.50 D 是近視 150 度；有散光時填等效球面度 SE（球面度＋散光度÷2），例如 +1.00 合併 −0.50 散光，SE 是遠視 75 度。</p>
 <form id="eye-form" autocomplete="off" novalidate><div class="form-grid"><label>檢查日期<input name="d" type="date" required></label><label>診所（選填）<input name="c" maxlength="20" placeholder="例如：A 診所"></label></div>
 <label class="filter-label">是否散瞳<select name="cy"><option value="0">未散瞳</option><option value="1">散瞳驗光</option></select></label>
@@ -298,7 +304,7 @@
 <p><b>同齡遠視參考（國健署）。</b>下表是衛福部國民健康署建議各年齡應有的遠視度數（遠視儲備量），以散瞳驗光為準，所以本頁只拿散瞳結果和它比較；圖上的淡綠色區帶就是這個範圍。眼軸沒有官方的同齡參考值，這裡不提供。</p>
 <table class="eye-table"><thead><tr><th>年齡</th><th>應有的遠視度數</th></tr></thead><tbody><tr><td>0–3 歲</td><td>+1.50 ～ +2.00 D（150–200 度）</td></tr><tr><td>4–6 歲</td><td>+1.00 ～ +2.00 D（100–200 度）</td></tr><tr><td>7–8 歲</td><td>約 +1.00 D（100 度）</td></tr><tr><td>9–12 歲</td><td>至少 +0.50 D（50 度以上）</td></tr></tbody></table>
 <ul><li><a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=864&amp;pid=16408" target="_blank" rel="noopener noreferrer">國健署：守護孩子的遠宇宙 遠視儲備量夠不夠?（海報）</a></li><li><a href="https://www.mohw.gov.tw/cp-5275-72872-1.html" target="_blank" rel="noopener noreferrer">衛福部新聞稿：儲備遠視量 破解近視迷思（2022-12-20）</a></li></ul>
-<p>參考範圍不是診斷標準；低於範圍代表值得追蹤，請帶著驗光單與這份紀錄詢問兒童眼科醫師。</p></details></div></div></div><div id="dental" class="vision-block records-tab"><div class="section-head vision-head"><div><p class="eyebrow">BRIGHT SMILES</p><h2>牙齒塗氟紀錄</h2><p>記下每次塗氟；下次建議日期以上次加 6 個月計算，實際間隔請依牙醫建議。</p></div></div><div class="growth-layout"><section class="panel measurement-panel" aria-labelledby="dental-form-title"><h2 id="dental-form-title">這次塗氟</h2><form id="dental-form" autocomplete="off" novalidate><div class="form-grid"><label>塗氟日期<input name="d" type="date" required></label><label>診所（選填）<input name="c" maxlength="20" placeholder="例如：社區牙醫"></label></div><label class="filter-label">備註（選填）<input name="n" maxlength="80" placeholder="例如：順便檢查蛀牙"></label><div class="actions"><button type="submit" class="button primary">存入紀錄</button></div><p id="dental-msg" class="privacy-note" role="status" aria-live="polite"></p><p class="privacy-note">紀錄只存在這個瀏覽器，開啟同步後會一起加密同步。</p></form></section><div class="growth-output"><section class="panel chart-card" id="dental-next"><h3>下次塗氟</h3><p id="dental-due" class="dental-due">尚無紀錄</p><p id="dental-status" class="muted"></p><div class="remind-pick" id="dental-lead"><label class="remind-on"><input type="checkbox" name="on" checked>提前提醒</label><select name="pick" aria-label="提前多久"><option value="1d">1 天前</option><option value="1w">1 週前</option><option value="1m" selected>1 個月前</option><option value="c">自訂</option></select><span class="remind-custom" hidden><input type="number" name="n" min="1" max="365" value="2" inputmode="numeric" aria-label="提前數量"><select name="u" aria-label="單位"><option value="d">天</option><option value="w" selected>週</option><option value="m">個月</option></select>前</span></div><button type="button" class="button primary" id="dental-calendar">設定行事曆提醒</button><p id="dental-remind" class="muted"></p><p class="muted">提醒時間是早上 9 點；不勾「提前提醒」或提前的日子已經過了，就在當天早上 9 點提醒。iPhone／iPad：用 Safari 開啟本頁，按下後會顯示這個行事曆事件，點「加入」。在 LINE 等 App 內開啟可能無法加入，請改用 Safari。電腦與 Android 會下載 .ics 檔，可匯入 Google、Outlook 或 Apple 行事曆。</p></section><section class="panel chart-card"><h3>歷次紀錄</h3><p id="dental-empty" class="muted">尚無紀錄。</p><div class="table-scroll"><table class="eye-table"><thead><tr><th>日期</th><th>診所</th><th>備註</th><th></th></tr></thead><tbody id="dental-body"></tbody></table></div></section></div></div></div><div id="vaccine" class="vision-block records-tab"><div class="section-head vision-head"><div><p class="eyebrow">STAY PROTECTED</p><h2>疫苗接種紀錄</h2><p>記下打過的疫苗與下次預約；預約可以一鍵加入行事曆。接種時程請以兒童健康手冊與醫師安排為準。</p></div></div><div class="growth-layout"><section class="panel measurement-panel" aria-labelledby="vax-form-title"><h2 id="vax-form-title">新增一筆</h2><form id="vax-form" autocomplete="off" novalidate><div class="form-grid"><label>日期<input name="d" type="date" required></label><label>類型<select name="p"><option value="0">已接種</option><option value="1">預約（下次接種）</option></select></label></div><label class="filter-label">疫苗名稱<input name="v" maxlength="30" list="vax-names" placeholder="例如：日本腦炎 第 2 劑"></label><datalist id="vax-names"><option value="B 型肝炎"><option value="五合一（DTaP-Hib-IPV）"><option value="13 價肺炎鏈球菌"><option value="卡介苗（BCG）"><option value="水痘"><option value="MMR（麻疹腮腺炎德國麻疹）"><option value="日本腦炎"><option value="A 型肝炎"><option value="四合一（DTaP-IPV）"><option value="流感"><option value="新冠（COVID-19）"><option value="輪狀病毒（自費）"></datalist><label class="filter-label">備註（選填）<input name="n" maxlength="80" placeholder="例如：診所、劑次、自費"></label><div class="actions"><button type="submit" class="button primary">存入紀錄</button></div><p id="vax-msg" class="privacy-note" role="status" aria-live="polite"></p><p class="privacy-note">紀錄只存在這個瀏覽器，開啟同步後會一起加密同步。</p></form></section><div class="growth-output"><section class="panel chart-card" id="vax-next"><h3>下次接種</h3><div class="remind-pick" id="vax-lead"><label class="remind-on"><input type="checkbox" name="on" checked>提前提醒</label><select name="pick" aria-label="提前多久"><option value="1d">1 天前</option><option value="1w" selected>1 週前</option><option value="1m">1 個月前</option><option value="c">自訂</option></select><span class="remind-custom" hidden><input type="number" name="n" min="1" max="365" value="2" inputmode="numeric" aria-label="提前數量"><select name="u" aria-label="單位"><option value="d">天</option><option value="w" selected>週</option><option value="m">個月</option></select>前</span></div><p id="vax-none" class="muted">還沒有預約。新增一筆「預約（下次接種）」後，這裡會列出並可設定行事曆提醒。</p><ul id="vax-upcoming" class="vax-list"></ul><p class="muted">提醒時間是早上 9 點；不勾「提前提醒」或提前的日子已經過了，就在預約當天早上 9 點提醒。iPhone／iPad：用 Safari 開啟本頁，按下後點「加入」；為了隱私，iPhone 的行事曆事件只寫「兒童疫苗接種」，不含疫苗名稱。在 LINE 等 App 內開啟可能無法加入，請改用 Safari。電腦與 Android 會下載 .ics 檔。</p></section><section class="panel chart-card"><h3>已接種</h3><p id="vax-empty" class="muted">尚無紀錄。</p><div class="table-scroll"><table class="eye-table"><thead><tr><th>日期</th><th>疫苗</th><th>備註</th><th></th></tr></thead><tbody id="vax-body"></tbody></table></div></section></div></div></div></section>
+<p>參考範圍不是診斷標準；低於範圍代表值得追蹤，請帶著驗光單與這份紀錄詢問兒童眼科醫師。</p></details></div></div></div><div id="dental" class="vision-block records-tab"><div class="section-head vision-head"><div><p class="eyebrow">BRIGHT SMILES</p><h2>牙齒塗氟紀錄</h2><p>記下每次塗氟；下次建議日期以上次加 6 個月計算，實際間隔請依牙醫建議。</p></div></div><div class="growth-layout"><section class="panel measurement-panel" aria-labelledby="dental-form-title"><h2 id="dental-form-title">這次塗氟</h2><form id="dental-form" autocomplete="off" novalidate><div class="form-grid"><label>塗氟日期<input name="d" type="date" required></label><label>診所（選填）<input name="c" maxlength="20" placeholder="例如：社區牙醫"></label></div><label class="filter-label">備註（選填）<input name="n" maxlength="80" placeholder="例如：順便檢查蛀牙"></label><div class="actions"><button type="submit" class="button primary">存入紀錄</button></div><p id="dental-msg" class="privacy-note" role="status" aria-live="polite"></p><p class="privacy-note">紀錄只存在這個瀏覽器，開啟同步後會一起加密同步。</p></form></section><div class="growth-output"><section class="panel chart-card" id="dental-next"><h3>下次塗氟</h3><p id="dental-due" class="dental-due">尚無紀錄</p><p id="dental-status" class="muted"></p><div class="remind-pick" id="dental-lead"><label class="remind-on"><input type="checkbox" name="on" checked>提前提醒</label><select name="pick" aria-label="提前多久"><option value="1d">1 天前</option><option value="1w">1 週前</option><option value="1m" selected>1 個月前</option><option value="c">自訂</option></select><span class="remind-custom" hidden><input type="number" name="n" min="1" max="365" value="2" inputmode="numeric" aria-label="提前數量"><select name="u" aria-label="單位"><option value="d">天</option><option value="w" selected>週</option><option value="m">個月</option></select>前</span></div><button type="button" class="button primary" id="dental-calendar">設定行事曆提醒</button><p id="dental-remind" class="muted"></p><p class="muted">提醒時間是早上 9 點；不勾「提前提醒」或提前的日子已經過了，就在當天早上 9 點提醒。iPhone／iPad：用 Safari 開啟本頁，按下後會顯示這個行事曆事件，點「加入」。在 LINE 等 App 內開啟可能無法加入，請改用 Safari。電腦與 Android 會下載 .ics 檔，可匯入 Google、Outlook 或 Apple 行事曆。</p></section><section class="panel chart-card"><h3>歷次紀錄</h3><p id="dental-empty" class="muted">尚無紀錄。</p><div class="table-scroll"><table class="eye-table"><thead><tr><th>日期</th><th>診所</th><th>備註</th><th></th></tr></thead><tbody id="dental-body"></tbody></table></div></section></div></div></div><div id="vaccine" class="vision-block records-tab"><div class="section-head vision-head"><div><p class="eyebrow">STAY PROTECTED</p><h2>疫苗接種紀錄</h2><p>記下打過的疫苗與下次預約；預約可以一鍵加入行事曆。接種時程請以兒童健康手冊與醫師安排為準。</p></div></div><div class="growth-layout"><section class="panel measurement-panel" aria-labelledby="vax-form-title"><h2 id="vax-form-title">新增一筆</h2><form id="vax-form" autocomplete="off" novalidate><div class="form-grid"><label>日期<input name="d" type="date" required></label><label>類型<select name="p"><option value="0">已接種</option><option value="1">預約（下次接種）</option></select></label></div><label class="filter-label">疫苗名稱<input name="v" maxlength="30" list="vax-names" placeholder="例如：日本腦炎 第 2 劑"></label><datalist id="vax-names"><option value="B 型肝炎"><option value="五合一（DTaP-Hib-IPV）"><option value="13 價肺炎鏈球菌"><option value="卡介苗（BCG）"><option value="水痘"><option value="MMR（麻疹腮腺炎德國麻疹）"><option value="日本腦炎"><option value="A 型肝炎"><option value="四合一（DTaP-IPV）"><option value="流感"><option value="新冠（COVID-19）"><option value="輪狀病毒（自費）"></datalist><label class="filter-label">備註（選填）<input name="n" maxlength="80" placeholder="例如：診所、劑次、自費"></label><div class="actions"><button type="submit" class="button primary">存入紀錄</button></div><p id="vax-msg" class="privacy-note" role="status" aria-live="polite"></p><p class="privacy-note">紀錄只存在這個瀏覽器，開啟同步後會一起加密同步。</p></form></section><div class="growth-output"><section class="panel chart-card" id="vax-next"><h3>下次接種</h3><div class="remind-pick" id="vax-lead"><label class="remind-on"><input type="checkbox" name="on" checked>提前提醒</label><select name="pick" aria-label="提前多久"><option value="1d">1 天前</option><option value="1w" selected>1 週前</option><option value="1m">1 個月前</option><option value="c">自訂</option></select><span class="remind-custom" hidden><input type="number" name="n" min="1" max="365" value="2" inputmode="numeric" aria-label="提前數量"><select name="u" aria-label="單位"><option value="d">天</option><option value="w" selected>週</option><option value="m">個月</option></select>前</span></div><p id="vax-none" class="muted">還沒有預約。新增一筆「預約（下次接種）」後，這裡會列出並可設定行事曆提醒。</p><ul id="vax-upcoming" class="vax-list"></ul><p class="muted">提醒時間是早上 9 點；不勾「提前提醒」或提前的日子已經過了，就在預約當天早上 9 點提醒。iPhone／iPad：用 Safari 開啟本頁，按下後點「加入」；為了隱私，iPhone 的行事曆事件只寫「兒童疫苗接種」，不含疫苗名稱。在 LINE 等 App 內開啟可能無法加入，請改用 Safari。電腦與 Android 會下載 .ics 檔。</p></section><section class="panel chart-card"><h3>已接種</h3><p id="vax-empty" class="muted">尚無紀錄。</p><div class="table-scroll"><table class="eye-table"><thead><tr><th>日期</th><th>疫苗</th><th>備註</th><th></th></tr></thead><tbody id="vax-body"></tbody></table></div></section></div></div></div><div id="profile" class="vision-block records-tab"><div class="section-head vision-head"><div><p class="eyebrow">ABOUT ME</p><h2>孩子檔案</h2><p>記下孩子的個性、你們在意的事、試過的方法和日常觀察。檔案只存在這個瀏覽器，開啟同步後一起加密同步給另一位家長；在 LINE 小幫手問問題時，你勾選了才會帶給 AI，而且暱稱會換成「孩子」。</p></div></div><div class="growth-layout"><section class="panel measurement-panel" aria-labelledby="profile-form-title"><h2 id="profile-form-title">新增一則</h2><form id="profile-form" autocomplete="off" novalidate><div class="form-grid"><label>種類<select name="k"><option value="trait">個性</option><option value="concern">在意的事</option><option value="tried">試過的方法</option><option value="obs">觀察</option></select></label><label>日期<input name="d" type="date"></label></div><label class="filter-label">內容<input name="t" maxlength="80" placeholder="例如：慢熱，新環境要先觀察一陣子"></label><label class="filter-label" id="profile-o-wrap" hidden>效果<select name="o"><option value="">還在試</option><option value="good">有效</option><option value="meh">普通</option><option value="no">沒效</option></select></label><div class="actions"><button type="submit" class="button primary">存入</button></div><p id="profile-msg" class="privacy-note" role="status" aria-live="polite"></p><p class="privacy-note">請用小名、不要寫真名或身分資料；這裡不是病歷，健康數值請記在其他分頁。</p></form></section><div class="growth-output"><section class="panel chart-card"><p id="profile-space" class="muted"></p><div id="profile-list"></div></section></div></div></div></section>
 <section class="view" id="resources" data-title="線上資源"><div class="page-heading"><div><p class="eyebrow">GOOD THINGS TO EXPLORE</p><h1>給家長的口袋資源</h1><p class="section-lead">27 筆語言、遊戲、蒙特梭利與發展資源。先看用途，需要時再展開年齡、語言與列印資訊。</p></div></div><div class="filters"><div class="filter-row"><div class="search-wrap"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><label class="sr-only" for="resource-search">搜尋資源</label><input id="resource-search" type="search" placeholder="搜尋資源、機構或主題" autocomplete="off"></div><div class="select-wrap"><label class="sr-only" for="resource-domain">資源領域</label><select id="resource-domain"><option value="all">所有領域</option><option value="montessori">蒙特梭利</option><option value="language">語言</option>
 <option value="chinese">中文</option>
 <option value="english">英文</option>
@@ -2552,6 +2558,152 @@
   load(); renderAll(); ready = true;
 })();
 
+(function (root) {
+  // Child profile notes, one list per child: {i, d, k, t, o, u, x} -- id, date, kind, text, outcome (tried only), last edit, tombstone.
+  // They ride in the encrypted sync blob like the eye/dental/vaccine lists; the LINE helper only ever sees what a parent ticks per question.
+  const Eye = typeof module === 'object' && module.exports ? require('./eye_core.js') : root.EyeCore;
+  const KINDS = ['trait', 'concern', 'tried', 'obs'];
+  const LABEL = {trait: '個性', concern: '在意的事', tried: '試過的方法', obs: '觀察'};
+  const OUTCOMES = ['', 'good', 'meh', 'no'];
+  const OUTCOME_LABEL = {'': '還在試', good: '有效', meh: '普通', no: '沒效'};
+  // The sync server takes at most 65,536 base64 characters for the whole family, so notes are short and few.
+  const MAX_TEXT = 80, MAX_LIVE = 40, MAX_OBS = 20, BLOB_LIMIT = 65536, TOMBSTONE_DAYS = 120;
+
+  function clean(r) {
+    if (!r || typeof r !== 'object') return null;
+    const i = Eye.text(r.i, 40);
+    if (!i) return null;
+    if (r.x === true) return {i, x: true, u: Eye.stamp(r)};
+    const d = Eye.validDate(r.d), t = Eye.text(r.t, MAX_TEXT);
+    if (!d || !t || !KINDS.includes(r.k)) return null;
+    return {i, d, k: r.k, t, o: r.k === 'tried' && OUTCOMES.includes(r.o) ? r.o : '', u: Eye.stamp(r)};
+  }
+  const merge = Eye.mergeWith(clean);
+  const canonical = list => JSON.stringify(merge(list, []));
+  const live = list => merge(list, []).filter(r => !r.x);
+
+  // Keeps the newest MAX_OBS observations and at most MAX_LIVE notes (oldest observations go first), and forgets
+  // tombstones older than TOMBSTONE_DAYS. A device that has not synced for that long could bring a deleted note back.
+  function prune(list, now = Date.now()) {
+    const all = merge(list, []), rows = all.filter(r => !r.x);
+    const obs = rows.filter(r => r.k === 'obs');
+    const drop = new Set(obs.slice(0, Math.max(0, obs.length - MAX_OBS)).map(r => r.i));
+    const rest = rows.filter(r => !drop.has(r.i));
+    const over = rest.length - MAX_LIVE;
+    if (over > 0) rest.filter(r => r.k === 'obs').concat(rest.filter(r => r.k !== 'obs')).slice(0, over).forEach(r => drop.add(r.i));
+    const cutoff = now - TOMBSTONE_DAYS * 864e5;
+    return merge(all.filter(r => !r.x || r.u >= cutoff).map(r => (drop.has(r.i) ? {i: r.i, x: true, u: now} : r)), []);
+  }
+
+  // What one question may carry: the ticked kinds, observations newest first (10 at most), the nickname replaced by 「孩子」.
+  function forAsk(list, {kinds = KINDS, nick = ''} = {}) {
+    const name = Eye.text(nick, 20);
+    const scrub = t => (name.length >= 1 ? t.split(name).join('孩子') : t);
+    const rows = live(list).filter(r => kinds.includes(r.k));
+    const obs = rows.filter(r => r.k === 'obs').slice(-10).reverse();
+    return rows.filter(r => r.k !== 'obs').concat(obs).map(r => ({k: r.k, t: scrub(r.t), o: r.o, d: r.k === 'obs' ? r.d : ''}));
+  }
+
+  // Size of the encrypted blob for a family snapshot: base64(12-byte IV + UTF-8 JSON + 16-byte tag).
+  const blobSize = snapshot => Math.ceil((new TextEncoder().encode(JSON.stringify(snapshot)).length + 28) / 3) * 4;
+
+  const api = {clean, merge, canonical, live, prune, forAsk, blobSize, KINDS, LABEL, OUTCOMES, OUTCOME_LABEL, MAX_TEXT, MAX_LIVE, MAX_OBS, BLOB_LIMIT};
+  if (typeof module === 'object' && module.exports) module.exports = api; else root.ProfileCore = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+(() => {
+  const P = window.ProfileCore, E = window.EyeCore, form = document.getElementById('profile-form');
+  if (!P || !E || !form) return;
+  const KEY = 'education-profile-notes-v1';
+  const $ = id => document.getElementById(id);
+  const msg = $('profile-msg');
+  let all = [], applying = false;
+  const listeners = [];
+
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+  const today = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; };
+
+  function load() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      all = saved && Array.isArray(saved.records) ? P.merge(saved.records, []) : [];
+    } catch (error) { all = []; }
+  }
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify({v: 1, records: all})); }
+    catch (error) { msg.textContent = '這個瀏覽器不允許保存資料，檔案只會留到關閉頁面。'; }
+    if (!applying) listeners.forEach(fn => fn());
+  }
+  const used = () => P.blobSize(window.FamilyStore ? window.FamilyStore.snapshot() : {profile: all}) / P.BLOB_LIMIT;
+
+  function save(r) {
+    all = P.prune(P.merge(all, [r]));
+    persist(); render();
+  }
+  function renderSpace() {
+    const rows = P.live(all), pct = Math.round(used() * 100);
+    $('profile-space').textContent = `孩子檔案 ${rows.length} / ${P.MAX_LIVE} 則（觀察只保留最近 ${P.MAX_OBS} 則）· 同步空間已用 ${pct}%`;
+    $('profile-space').classList.toggle('warn', pct >= 85);
+  }
+  function render() {
+    const rows = P.live(all), list = $('profile-list');
+    list.replaceChildren();
+    for (const k of P.KINDS) {
+      const items = rows.filter(r => r.k === k);
+      if (k === 'obs') items.reverse();
+      const group = el('section', 'profile-group');
+      group.append(el('h3', '', `${P.LABEL[k]}（${items.length}）`));
+      if (!items.length) group.append(el('p', 'muted', k === 'tried' ? '試過什麼方法、有沒有用，AI 會避開沒效的、延續有效的。' : '尚無。'));
+      const ul = el('ul', 'profile-items');
+      for (const r of items) {
+        const li = el('li', 'profile-item');
+        li.append(el('span', 'profile-text', r.t));
+        if (k === 'obs') li.append(el('span', 'muted profile-date', r.d));
+        if (k === 'tried') {
+          const sel = el('select', 'profile-outcome');
+          sel.setAttribute('aria-label', `「${r.t}」的效果`);
+          P.OUTCOMES.forEach(o => { const op = el('option', '', P.OUTCOME_LABEL[o]); op.value = o; sel.append(op); });
+          sel.value = r.o;
+          sel.addEventListener('change', () => save({...r, o: sel.value, u: Date.now()}));
+          li.append(sel);
+        }
+        const del = el('button', 'reset-button', '刪除');
+        del.type = 'button';
+        del.addEventListener('click', () => { save({i: r.i, x: true, u: Date.now()}); msg.textContent = '已刪除。'; });
+        li.append(del);
+        ul.append(li);
+      }
+      group.append(ul);
+      list.append(group);
+    }
+    renderSpace();
+  }
+
+  form.elements.k.addEventListener('change', () => { $('profile-o-wrap').hidden = form.elements.k.value !== 'tried'; });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = form.elements;
+    if (used() >= 0.95) { msg.textContent = '同步空間快滿了，請先刪掉一些舊的檔案或觀察。'; return; }
+    const r = P.clean({i: E.newId(), u: Date.now(), d: f.d.value || today(), k: f.k.value, t: f.t.value, o: f.o.value});
+    if (!r) { msg.textContent = '請寫一句內容。'; return; }
+    save(r);
+    msg.textContent = `已存入「${P.LABEL[r.k]}」。`;
+    f.t.value = ''; f.d.value = today();
+  });
+
+  // Used by the family module and the sync module; apply() takes an already-merged list without re-stamping it.
+  window.ProfileStore = {
+    snapshot: () => all.map(r => ({...r})),
+    onChange: fn => listeners.push(fn),
+    apply(list) {
+      applying = true;
+      try { all = P.merge(list, []); persist(); render(); } finally { applying = false; }
+    },
+  };
+  form.elements.d.value = today();
+  load(); render();
+})();
+
 /*LINE-START*/
 (() => {
   // LINE integration. Inert unless data/line_config.json has a LIFF ID and the page is opened inside LINE
@@ -2576,8 +2728,8 @@
       document.head.append(tag);
     });
   }
-  async function call(method, path, body) {
-    const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 15000);
+  async function call(method, path, body, ms = 15000) {
+    const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), ms);
     try {
       const res = await fetch(`${API}${path}`, {method, cache: 'no-store', signal: controller.signal,
         headers: {Authorization: `Bearer ${token}`, ...(body ? {'Content-Type': 'application/json'} : {})}, body: body ? JSON.stringify(body) : undefined});
@@ -2588,21 +2740,82 @@
   }
 
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  // Only dates and kinds leave the device: no vaccine names, nicknames or measurements.
+  const kidsOf = snap => [snap].concat((Array.isArray(snap.kids) ? snap.kids : []).filter(k => k && !k.x)).slice(0, 6);
+  const addMonths = (ym, n) => { const t = Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7)) - 1 + n; return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, '0')}`; };
+  // The current stage and the next few, each with the month it starts, so the LINE helper's age moves on by itself.
+  function timelineOf(kid, Age) {
+    const birth = kid.birth ? String(kid.birth).slice(0, 7) : '', n = Age && birth ? Age.months(birth) : null;
+    if (n === null || !Age.stages) return null;
+    const at = Age.stages.findIndex(s => n >= s.min && n < s.max);
+    return at < 0 ? null : Age.stages.slice(at, at + 4).map(s => [s.id, addMonths(birth, s.min)]);
+  }
+  // Only dates, kinds and age bands leave the device: no vaccine names, nicknames, measurements or profile notes.
   function collect() {
     const Store = window.FamilyStore, V = window.VaccineCore, D = window.DentalCore, Age = window.ChildAge;
     if (!Store || !V || !D) return null;
     const snap = Store.snapshot(), today = iso(new Date());
-    const kids = [snap].concat((Array.isArray(snap.kids) ? snap.kids : []).filter(k => k && !k.x));
-    const stages = [], reminders = [];
-    kids.slice(0, 6).forEach((kid, n) => {
+    const stages = [], timeline = [], reminders = [];
+    kidsOf(snap).forEach((kid, n) => {
       const child = n + 1, stage = kid.birth && Age ? Age.stage(String(kid.birth).slice(0, 7)) : null;
       stages.push(stage ? stage.id : null);
+      timeline.push(timelineOf(kid, Age));
       V.upcoming(kid.vax || [], today).filter(r => r.daysLeft >= 0).forEach(r => reminders.push({kind: 'vaccine', child, due: r.d}));
       const next = D.nextDue(kid.dental || [], today);
       if (next && next.daysLeft >= -1) reminders.push({kind: 'fluoride', child, due: next.due});
     });
-    return {stages, reminders: reminders.slice(0, 60)};
+    return {stages, timeline, reminders: reminders.slice(0, 60)};
+  }
+
+  // Personal Q&A: the phone builds the context from the decrypted family data; the conversation lives only in this variable.
+  let thread = [];
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+  function kidList() {
+    const Store = window.FamilyStore;
+    return Store ? kidsOf(Store.snapshot()).map((k, n) => ({kid: k, name: k.nick || `孩子 ${n + 1}`})) : [];
+  }
+  function refreshAsk() {
+    const kids = kidList(), sel = $('line-kid'), keep = sel.value;
+    sel.replaceChildren(...kids.map((k, n) => { const o = el('option', '', k.name); o.value = String(n); return o; }));
+    if (keep && Number(keep) < kids.length) sel.value = keep;
+    $('line-kid-wrap').hidden = kids.length < 2;
+    const kid = kids[Number(sel.value) || 0];
+    $('line-note-count').textContent = String(kid && window.ProfileCore ? window.ProfileCore.live(kid.kid.profile || []).length : 0);
+  }
+  function askBody(question) {
+    const kid = (kidList()[Number($('line-kid').value) || 0] || {}).kid || {}, Age = window.ChildAge, P = window.ProfileCore;
+    const birth = kid.birth ? String(kid.birth).slice(0, 7) : '';
+    const months = $('line-use-age').checked && Age && birth ? Age.months(birth) : null;
+    const notes = $('line-use-profile').checked && P ? P.forAsk(kid.profile || [], {nick: kid.nick || ''}) : [];
+    return {question, child: {months, notes}, history: thread.slice(-6)};
+  }
+  async function ask() {
+    const q = $('line-q').value.trim(), out = $('line-thread');
+    if (!q || !token) return;
+    refreshAsk();
+    const body = askBody(q);
+    $('line-send').disabled = true;
+    out.append(el('div', 'line-turn q', q));
+    const a = el('div', 'line-turn a', 'AI 思考中…');
+    out.append(a);
+    try {
+      const res = await call('POST', '/liff/v1/ask', body, 40000);
+      if (res.status !== 200 || !res.data) { a.textContent = res.status === 403 ? '這個 LINE 帳號不在名單裡。' : `沒有成功（${res.status}），請再試一次。`; return; }
+      a.textContent = res.data.answer;
+      const used = [res.data.used.age ? '年齡' : '', res.data.used.notes ? `孩子檔案 ${res.data.used.notes} 則` : ''].filter(Boolean).join('、') || '沒有帶孩子資料';
+      const meta = el('div', 'line-meta', `本次用了：${used}${res.data.general ? '｜一般育兒建議，站內沒有這題的資料' : ''}${res.data.soft ? '｜本月額度將滿，暫用精簡模型' : ''}`);
+      if (res.data.link) { const link = el('a', '', ' 延伸閱讀'); link.href = res.data.link; link.target = '_blank'; link.rel = 'noopener noreferrer'; meta.append(link); }
+      a.append(meta);
+      if (res.data.status === 'answered') { thread.push({role: 'user', text: q}, {role: 'model', text: res.data.answer}); $('line-q').value = ''; }
+    } catch (error) {
+      a.textContent = '連線逾時或中斷，請再試一次。';
+    } finally { $('line-send').disabled = false; }
+  }
+  function openAskFromUrl() {
+    const now = new URLSearchParams(location.search);
+    if (!now.has('ask')) return;
+    if (now.get('q')) $('line-q').value = now.get('q').slice(0, 400);
+    if (location.hash !== '#growth') location.hash = 'growth';
+    setTimeout(() => $('line-ask').scrollIntoView({block: 'start'}), 50);
   }
   async function pushReminders(force) {
     const payload = collect();
@@ -2643,11 +2856,17 @@
       if (r.status !== 200) { e.target.checked = !e.target.checked; msg('設定沒有存到，請再試一次。'); }
     });
     $('line-sync').addEventListener('click', () => pushReminders(true).catch(() => msg('提醒同步失敗，請稍後再試。')));
-    if (window.FamilyStore) window.FamilyStore.onChange(schedule);
+    $('line-send').addEventListener('click', ask);
+    // Data applied from sync does not fire change events, so the counts are re-read when the parent starts typing.
+    $('line-q').addEventListener('focus', refreshAsk);
+    $('line-new').addEventListener('click', () => { thread = []; $('line-thread').replaceChildren(); $('line-q').focus(); });
+    $('line-kid').addEventListener('change', () => { thread = []; $('line-thread').replaceChildren(); refreshAsk(); });
+    refreshAsk(); openAskFromUrl();
+    if (window.FamilyStore) { window.FamilyStore.onChange(schedule); window.FamilyStore.onChange(refreshAsk); }
     window.addEventListener('child-age-change', schedule);
     await pushReminders(true);
   }
-  window.LiffBridge = {ready: start().catch(error => { msg('LINE 功能暫時無法使用，網站其他功能不受影響。'); return error; }), collect};
+  window.LiffBridge = {ready: start().catch(error => { msg('LINE 功能暫時無法使用，網站其他功能不受影響。'); return error; }), collect, askBody};
 })();
 
 /*LINE-END*/
@@ -2658,7 +2877,7 @@
   if (!Growth || !E || !bar) return;
   const KEY = 'education-family-v1';
   const $ = id => document.getElementById(id);
-  const extra = [['eye', window.EyeStore], ['dental', window.DentalStore], ['vax', window.VaccineStore]].filter(([, s]) => s);
+  const extra = [['eye', window.EyeStore], ['dental', window.DentalStore], ['vax', window.VaccineStore], ['profile', window.ProfileStore]].filter(([, s]) => s);
   const Stores = {
     snapshot: () => Object.assign(Growth.snapshot(), ...extra.map(([k, s]) => ({[k]: s.snapshot()}))),
     apply: s => { Growth.apply(s); extra.forEach(([k, st]) => st.apply(s[k] || [])); },
@@ -2678,7 +2897,7 @@
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (error) { /* stays in memory for this visit */ }
   }
   const strip = s => { const {kids, id, o, ...rest} = s; return rest; };
-  const blank = () => ({version: 2, nick: '', sex: 'boys', birth: null, mu: Date.now(), records: [], eye: [], dental: [], vax: []});
+  const blank = () => ({version: 2, nick: '', sex: 'boys', birth: null, mu: Date.now(), records: [], eye: [], dental: [], vax: [], profile: []});
   const name = (s, n) => (s && s.nick) || `孩子 ${n}`;
 
   function snapshot() {
@@ -2847,8 +3066,9 @@
   const Eye = typeof module === 'object' && module.exports ? require('./eye_core.js') : root.EyeCore;
   const Dental = typeof module === 'object' && module.exports ? require('./dental_core.js') : root.DentalCore;
   const Vaccine = typeof module === 'object' && module.exports ? require('./vaccine_core.js') : root.VaccineCore;
+  const Profile = typeof module === 'object' && module.exports ? require('./profile_core.js') : root.ProfileCore;
   const sortedRecords = list => list.slice().sort((a, b) => a.d.localeCompare(b.d));
-  // One child's data: profile, growth records, and the eye, dental and vaccine lists.
+  // One child's data: basics, growth records, the eye, dental and vaccine lists, and profile notes.
   function canonicalOne(snapshot) {
     return JSON.stringify({
       sex: snapshot.sex || null, birth: snapshot.birth || null, nick: snapshot.nick || '', mu: snapshot.mu || 0,
@@ -2856,6 +3076,7 @@
       eye: Eye ? Eye.canonical(snapshot.eye) : JSON.stringify(snapshot.eye || []),
       dental: Dental ? Dental.canonical(snapshot.dental) : JSON.stringify(snapshot.dental || []),
       vax: Vaccine ? Vaccine.canonical(snapshot.vax) : JSON.stringify(snapshot.vax || []),
+      profile: Profile ? Profile.canonical(snapshot.profile) : JSON.stringify(snapshot.profile || []),
     });
   }
   // The blob's top level is the first child, which is all an older page knows about; other children ride in `kids`.
@@ -2878,7 +3099,8 @@
     const eye = Eye ? Eye.merge(a.eye, b.eye) : (a.eye || b.eye || []);
     const dental = Dental ? Dental.merge(a.dental, b.dental) : (a.dental || b.dental || []);
     const vax = Vaccine ? Vaccine.merge(a.vax, b.vax) : (a.vax || b.vax || []);
-    return {version: 2, nick: typeof meta.nick === 'string' ? meta.nick : (a.nick || b.nick || ''), sex: meta.sex || a.sex || b.sex || null, birth: meta.birth || a.birth || b.birth || null, mu: Math.max(a.mu || 0, b.mu || 0), records: sortedRecords([...byDate.values()]), eye, dental, vax};
+    const profile = Profile ? Profile.merge(a.profile, b.profile) : (a.profile || b.profile || []);
+    return {version: 2, nick: typeof meta.nick === 'string' ? meta.nick : (a.nick || b.nick || ''), sex: meta.sex || a.sex || b.sex || null, birth: meta.birth || a.birth || b.birth || null, mu: Math.max(a.mu || 0, b.mu || 0), records: sortedRecords([...byDate.values()]), eye, dental, vax, profile};
   }
   // Children are matched by id. Removing a child is final, so a tombstone beats any edit.
   function merge(a, b) {
