@@ -2843,6 +2843,8 @@
     await liff.init({liffId: LIFF_ID});
     // liff.init has applied any liff.state path/query (e.g. ?join=...), so the sync module can look again.
     window.dispatchEvent(new Event('liff-ready'));
+    // init() may change the address without a hashchange, so a card's link to one records tab is routed here.
+    if (/^#[a-z-]+$/.test(location.hash)) window.dispatchEvent(new Event('hashchange'));
     if (!liff.isInClient() && !liff.isLoggedIn()) return;
     if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return; }
     token = liff.getIDToken();
